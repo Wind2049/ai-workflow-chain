@@ -1,0 +1,11 @@
+{
+  "fixture": true,
+  "status": "PROPOSED_NOT_EXECUTED",
+  "task": {"key": "demo-001", "kind": "text_review", "input_ref": "synthetic:public-brief"},
+  "providers": [
+    {"id": "demo-text", "authorized": true, "capability": "text_review", "free_units": 5, "units": "requests", "max_extra_fee": 0, "proof_fresh": true},
+    {"id": "demo-video", "authorized": false, "capability": "video", "free_units": null, "max_extra_fee": null}
+  ],
+  "ledger": {"state": "queued", "held_resources": []},
+  "expected_advisory": {"candidate": "demo-text", "claim_required": true, "dispatch": false}
+}

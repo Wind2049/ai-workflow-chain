@@ -1,0 +1,52 @@
+{
+  "fixture": true,
+  "status": "PROPOSED_NOT_EXECUTED",
+  "request": {
+    "mode": "voice_transcript_or_text",
+    "text": "Make a wide cinematic picture of a fictional observatory at dawn, then a short slow approach."
+  },
+  "workflow": {
+    "skill": "fictional-cinematic-v1",
+    "revision": "1",
+    "locked_contract": {
+      "aspect_ratio": "16:9",
+      "reference_roles": {
+        "synthetic-environment": "environment only",
+        "synthetic-character": "identity only"
+      },
+      "quality_gate": "consistent identity and physically plausible dawn light",
+      "format": "structured shot brief"
+    },
+    "shot_delta": {
+      "subject": "fictional observatory",
+      "action": "slow approach",
+      "camera": "wide"
+    }
+  },
+  "expected": {
+    "structured_prompt": {
+      "scene": "fictional observatory at dawn",
+      "camera": "wide, slow approach",
+      "aspect_ratio": "16:9",
+      "reference_roles": {
+        "synthetic-environment": "environment only",
+        "synthetic-character": "identity only"
+      }
+    },
+    "route": {
+      "requires_fresh_authorization": true,
+      "requires_verified_zero_fee": true,
+      "automatic_dispatch": false
+    },
+    "provider_receipt": {
+      "status": "NOT_SENT",
+      "run_id": null
+    },
+    "archive": {
+      "sha256": null,
+      "verified_original": false,
+      "coverage_complete": false
+    }
+  },
+  "note": "Synthetic interface illustration; no generation, upload, archive or provider request occurred."
+}

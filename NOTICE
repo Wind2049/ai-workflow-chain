@@ -1,0 +1,16 @@
+General AI Workflow — Copyright (c) 2026 Ventus.
+
+This candidate contains newly written provider-neutral, standard-library Python
+code and synthetic fixtures only. It does not bundle third-party source code,
+SDKs, private tasks, credentials, production configuration, or reference media.
+
+The demonstration invokes a separate reviewed checkout of Agent Receipt Ledger
+(https://github.com/Wind2049/agent-receipt-ledger), MIT, copyright Ventus. Its
+license remains with that project's separate distribution. Cinematic Prompt
+Contract (https://github.com/Wind2049/cinematic-prompt-contract), MIT, is an
+optional conceptual/real dependency for future visual workflows, not executed
+by this MVP. No provider endorses this project.
+
+All fixture receipts, prompts, approval, free quota observations and returned
+bytes are fictional and deliberately marked as such. Python is separately
+licensed. See LICENSE.

@@ -1,0 +1,8 @@
+{
+  "fixture": true,
+  "now": "2026-01-01T00:10:00Z",
+  "task": {"key": "fictional-observatory", "kind": "video", "authorized": true, "state": "queued", "cost_upper": 1},
+  "skill": {"approved": true, "revision": "fixture-v1", "locked": {"aspect_ratio": "16:9", "reference_roles": {"synthetic-environment":"environment only", "synthetic-character":"identity only"}, "quality": "fictional visual continuity", "format": "structured shot brief"}},
+  "shot_delta": {"scene": "fictional observatory at dawn", "action": "slow approach", "camera": "wide frame"},
+  "quota": {"authorized": true,"source": "synthetic_fixture", "adapter": "mock-offline", "account_pool": "fixture-pool", "capability": "video","unit":"requests","remaining": 5,"fee_ceiling": 0,"hard_stop":true,"observed_at":"2026-01-01T00:08:00Z","expires_at":"2026-01-01T01:00:00Z"}
+}

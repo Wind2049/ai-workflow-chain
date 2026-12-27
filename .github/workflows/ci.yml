@@ -1,0 +1,30 @@
+name: Offline workflow tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Checkout pinned public receipt-ledger dependency
+        uses: actions/checkout@v4
+        with:
+          repository: Wind2049/agent-receipt-ledger
+          ref: f96268f68b15770339b2ffcadfab9938c54cb944
+          path: dependency-ledger
+          persist-credentials: false
+      - name: Verify dependency identity and run offline tests
+        run: |
+          test "$(git -C dependency-ledger rev-parse HEAD)" = f96268f68b15770339b2ffcadfab9938c54cb944
+          LEDGER_ROOT="$GITHUB_WORKSPACE/dependency-ledger" python3 -B -m unittest discover -s tests -v
+      - name: CLI success and uncertain stop
+        run: |
+          python3 -B -m workflow --fixture examples/demo.json --ledger-root "$GITHUB_WORKSPACE/dependency-ledger"
+          rc=0
+          python3 -B -m workflow --fixture examples/demo.json --ledger-root "$GITHUB_WORKSPACE/dependency-ledger" --scenario unknown || rc=$?
+          test "$rc" = 2
