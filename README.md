@@ -14,12 +14,14 @@ Existing components: [Agent Receipt Ledger](https://github.com/Wind2049/agent-re
 
 ## Demo and Quick Start
 
-Python 3.10+ on POSIX; standard library only. First clone the public Agent Receipt Ledger dependency at its verified v0.1.0 release commit. Run these commands from the root of this workflow checkout:
+Python 3.10+ on POSIX; standard library only. Run this block from the directory where you want to clone the workflow. The demo and tests run only after the Agent Receipt Ledger checkout matches the pinned v0.1.0 release commit.
 
 ```sh
-git clone --branch v0.1.0 --depth 1 https://github.com/Wind2049/agent-receipt-ledger.git dependency-ledger
-test "$(git -C dependency-ledger rev-parse HEAD)" = f96268f68b15770339b2ffcadfab9938c54cb944
-python3 -B -m workflow --fixture examples/demo.json --ledger-root dependency-ledger
+git clone https://github.com/Wind2049/ai-workflow-chain.git &&
+cd ai-workflow-chain &&
+git clone --branch v0.1.0 --depth 1 https://github.com/Wind2049/agent-receipt-ledger.git dependency-ledger &&
+test "$(git -C dependency-ledger rev-parse HEAD)" = f96268f68b15770339b2ffcadfab9938c54cb944 &&
+python3 -B -m workflow --fixture examples/demo.json --ledger-root dependency-ledger &&
 LEDGER_ROOT="$PWD/dependency-ledger" python3 -B -m unittest discover -s tests -v
 ```
 
