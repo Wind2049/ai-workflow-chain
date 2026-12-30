@@ -72,6 +72,32 @@ class IntegrationTests(unittest.TestCase):
             a=json.loads(r.stdout)
             self.assertEqual(r.returncode,2);self.assertEqual(a['status'],'BLOCKED')
             self.assertEqual(a['reason'],'free_quota_unknown_or_insufficient');self.assertEqual(a['adapter_calls'],0)
+    def test_fee_ceiling_json_type_recovery(self):
+        fixture = copy.deepcopy(FIX)
+        path = os.environ.get('LEDGER_ROOT')
+        self.assertTrue(path)
+        with tempfile.TemporaryDirectory() as td:
+            f = Path(td) / 'fee.json'
+            def run(value):
+                fixture['quota']['fee_ceiling'] = value
+                f.write_text(json.dumps(fixture))
+                r = subprocess.run([sys.executable, '-B', '-m', 'workflow',
+                                    '--fixture', str(f), '--ledger-root', path],
+                                   cwd=ROOT, text=True, capture_output=True, check=False)
+                self.assertEqual(r.stderr, '')
+                return r.returncode, json.loads(r.stdout)
+            for value in ('0', False, 0.0):
+                with self.subTest(value=value):
+                    rc, a = run(value)
+                    self.assertEqual((rc, a['status'], a['reason'], a['adapter_calls'],
+                                      a['actual_provider_calls']),
+                                     (2, 'BLOCKED', 'zero_fee_unverified', 0, 0))
+            rc, a = run(0)
+            self.assertEqual((rc, a['status'], a['adapter_calls'], a['actual_provider_calls']),
+                             (0, 'ACCEPTED_FIXTURE', 1, 0))
+            self.assertEqual(fixture, FIX)
+            self.assertFalse(a['archive_preflight']['actual_media_archived'])
+
     def test_tampered(self):
         rc,a=self.run_cli('tampered');self.assertEqual(rc,2);self.assertEqual(a['status'],'RECEIVED_UNVERIFIED');self.assertTrue(a['competing_resource_refused']);self.assertTrue(a['same_task_retry_refused']);self.assertFalse(a['actual_media_archived'])
 if __name__=='__main__':unittest.main()

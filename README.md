@@ -114,6 +114,29 @@ These are designed benefits, not measured time or cost savings. The supplied off
 
 `--fixture PATH` (required, JSON up to 64 KiB, fixture=true only), `--ledger-root PATH` (required reviewed checkout), `--scenario success|unknown|tampered` (default success); stdout JSON, exit 0 only for an accepted synthetic fixture; exit 2 for blocked, unknown or unverified cases. The plan is advisory until the existing ledger claims it, and the only adapter is the built-in mock-offline. Inputs that lack verified authorization, compatible units, a recent observation or five minutes of remaining validity fail closed.
 
+### Read a blocked fixture result
+
+The CLI returns exit 2 with a JSON `status` and, for a rejected fixture, a
+`reason`. For the offline demo only, a quoted `"0"` in
+`quota.fee_ceiling` is not the integer `0`. If the fixture represents
+already verified synthetic zero-fee evidence, correcting that JSON type alone
+removes this rejection; it does not establish a real free quota or authorize
+any provider call.
+
+| Reason | What to inspect before deciding whether to continue |
+|---|---|
+| `fixture_only`, `missing_contract`, `invalid_fixture` | Confirm a readable, correctly structured synthetic fixture within the 64 KiB limit; never relabel live inputs as a fixture. |
+| `authorization_missing`, `skill_unapproved`, `task_not_queued` | Check the original approval, Skill revision and ledger state. Do not invent approval or reset a non-queued task. |
+| `invalid_task_key`, `capability_mismatch`, `unsupported_adapter`, `locked_contract_invalid`, `reference_or_format_invalid`, `shot_delta_invalid`, `locked_quality_invalid`, `fixture_reference_only` | Compare the fixture with the documented contract and approved references. Correct only demonstrable input mistakes. |
+| `zero_fee_unverified` | Requires synthetic source, integer zero fee ceiling and a true hard stop; unverifiable or nonzero cost stays blocked. |
+| `free_quota_unknown_or_insufficient`, `invalid_timestamp`, `quota_stale`, `quota_expiring_or_expired` | Check actual evidence, units, limits and timestamp format. Missing, expired or insufficient evidence stays blocked; do not edit timestamps or quota to imply eligibility. |
+| `archive_unverified` | Preserve the existing result; verify original bytes and review evidence. Do not manufacture a hash or submit again. |
+| `ledger_dependency_missing`, `invalid_ledger_receipt`, `ledger_rejected_*`, `expected_duplicate_refusal_missing`, `fixture_or_ledger_error` | Inspect the pinned dependency and original receipt/state. An ambiguous outcome is not a safe retry. |
+
+`UNKNOWN` and `RECEIVED_UNVERIFIED` keep the existing attempt locked. No
+reason code is permission to dispatch, waive a cost limit, or retry an
+uncertain result.
+
 ## Configuration, safety and trade-offs
 
 - No credentials in configuration: opaque reference only, verified user-controlled worker injects a provider-specific secret if authorized.
