@@ -1,0 +1,21 @@
+{
+  "tasks": [
+    {"key":"draft-a","kind":"render","priority":4,"resources":["foreground"]},
+    {"key":"draft-b","kind":"render","priority":3,"resources":["foreground"]},
+    {"key":"notes","kind":"text","priority":2,"resources":["editor"]},
+    {"key":"review","kind":"text","priority":10,"resources":["reviewer"],"after":["draft-a"]}
+  ],
+  "seats": [
+    {"name":"seat-a","adapter":"fictional-renderer","capabilities":["render"]},
+    {"name":"seat-b","adapter":"fictional-renderer","capabilities":["render"]},
+    {"name":"seat-c","adapter":"fictional-editor","capabilities":["text"]}
+  ],
+  "states":{"draft-a":"queued","draft-b":"queued","notes":"queued","review":"queued"},
+  "locks":{},
+  "grants":[
+    {"task":"draft-a","seat":"seat-a","adapter":"fictional-renderer","approved":true},
+    {"task":"draft-b","seat":"seat-b","adapter":"fictional-renderer","approved":true},
+    {"task":"notes","seat":"seat-c","adapter":"fictional-editor","approved":true},
+    {"task":"review","seat":"seat-c","adapter":"fictional-editor","approved":true}
+  ]
+}
