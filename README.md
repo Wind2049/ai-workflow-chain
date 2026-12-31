@@ -2,6 +2,8 @@
 
 > **v0.1 · Offline MVP.** A runnable, provider-neutral composition demo using the existing Agent Receipt Ledger. All provider inputs, quota evidence, output bytes and receipts in this demo are synthetic; no provider has been contacted. Live platform adapters, voice input, and unattended cross-platform execution are not implemented.
 
+A separate [portable task coordinator](docs/scheduler.md) provides deterministic, **advisory-only** queue/seat/resource planning. It exposes no new dispatch, token or provider interface.
+
 ## Overview
 
 **One spoken or written creative request, from approved intent to verified original-file archive.** The product goal is to carry an approved idea through resource selection, image generation, video generation, and verified original-file archiving without repeatedly retyping the full prompt. It supports individuals or teams using the AI services and included/free entitlements they already legitimately have.
